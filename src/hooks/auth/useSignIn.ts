@@ -17,6 +17,7 @@ export function useSignIn() {
         await signInAction(payload);
         router.replace('/');
       } catch {
+        // Error is already managed by the store
       }
     },
     [signInAction, router],

@@ -4,7 +4,6 @@ import { createJSONStorage, persist, type StateStorage } from 'zustand/middlewar
 
 import type { SignInPayload } from '@/schema/auth.schema';
 import { signIn as signInRequest, type AuthSession } from '@/service/auth.service';
-
 const secureStorage: StateStorage = {
   getItem: (name) => SecureStore.getItemAsync(name),
   setItem: (name, value) => SecureStore.setItemAsync(name, value),
@@ -50,4 +49,5 @@ export const useAuthStore = create<AuthStore>()(
       partialize: (state) => ({ session: state.session }),
     },
   ),
+  
 );

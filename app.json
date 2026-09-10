@@ -9,6 +9,7 @@
     "userInterfaceStyle": "automatic",
 
     "android": {
+      "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE"
       },
