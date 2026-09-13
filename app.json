@@ -4,51 +4,53 @@
     "slug": "ScannerApp",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/logo.jpeg",
+    "icon": "./assets/images/logo.png",
     "scheme": "scannerapp",
     "userInterfaceStyle": "automatic",
-
     "android": {
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.sarah_magdy.ScannerApp"
+      "package": "com.amergroup.scannerapp"
     },
-
     "web": {
       "output": "static",
-      "favicon": "./assets/images/logo.jpeg"
+      "favicon": "./assets/images/logo.png"
     },
-
     "plugins": [
       "expo-router",
-
       [
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
-          "image": "./assets/images/logo.jpeg",
+          "image": "./assets/images/logo.png",
           "imageWidth": 76
         }
       ],
-
       "expo-secure-store",
       "@react-native-community/datetimepicker",
-
       [
         "expo-dev-client",
         {
           "launchMode": "most-recent",
           "defaultLaunchURL": "http://localhost:8081"
         }
-      ]
+      ],
+      "expo-image",
+      "expo-web-browser"
     ],
-
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "40cc3b24-f402-45a3-9e0e-7ef5e1e292f6"
+      }
+    },
+    "owner": "mek_777"
   }
 }
