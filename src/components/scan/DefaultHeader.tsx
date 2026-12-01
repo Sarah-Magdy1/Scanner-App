@@ -1,7 +1,6 @@
+/** @jsxImportSource nativewind */
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-
-import { IconChipBg, IconChipColor } from '@/constants/theme';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 type DefaultHeaderProps = {
   isGranted: boolean;
@@ -17,40 +16,29 @@ export function DefaultHeader({
   onLogout,
 }: DefaultHeaderProps) {
   return (
-    <View style={styles.defaultHeader}>
-      <View style={styles.headerIconChip}>
-        <Ionicons name="person-outline" size={18} color={IconChipColor} />
+    <View className="mb-4 flex-row items-center py-4">
+      <View className="mr-2.5 h-9 w-9 items-center justify-center rounded-full bg-chip-bg">
+        <Ionicons name="person-outline" size={18} color="#EF4444" />
       </View>
-      <View style={styles.headerTextWrap}>
-        <Text style={styles.headerTitle}>Scan Result</Text>
-        <View style={styles.ownerStatusRow}>
-          <View style={[styles.dot, { backgroundColor: statusIconColor }]} />
-          <Text style={[styles.headerStatusText, { color: statusTextColor }]}>
+
+      <View className="flex-1">
+        <Text className="text-[15px] font-bold text-gray-900">
+          Scan Result
+        </Text>
+        <View className="mt-1 flex-row items-center gap-1.5">
+          <View
+            className="h-[7px] w-[7px] rounded-full"
+            style={{ backgroundColor: statusIconColor }}
+          />
+          <Text className="text-xs font-semibold" style={{ color: statusTextColor }}>
             {isGranted ? 'Active' : 'Not Active'}
           </Text>
         </View>
       </View>
+
       <TouchableOpacity onPress={onLogout} hitSlop={12}>
         <Ionicons name="exit-outline" size={20} color="#9CA3AF" />
       </TouchableOpacity>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  defaultHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 16, paddingVertical: 16 },
-  headerIconChip: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: IconChipBg,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 10,
-  },
-  headerTextWrap: { flex: 1 },
-  headerTitle: { fontSize: 15, fontWeight: '700', color: '#111827' },
-  headerStatusText: { fontSize: 12, fontWeight: '600' },
-  ownerStatusRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4, gap: 6 },
-  dot: { width: 7, height: 7, borderRadius: 3.5 },
-});

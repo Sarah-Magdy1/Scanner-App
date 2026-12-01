@@ -1,7 +1,7 @@
+/** @jsxImportSource nativewind */
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { IconChipColor } from '@/constants/theme';
 import type { TenantDetail } from '@/schema/scan.schema';
 
 import { TenantCard } from './TenantCard';
@@ -14,21 +14,25 @@ export function TenantDetailsCard({ tenants }: TenantDetailsCardProps) {
   if (tenants.length === 0) return null;
 
   return (
-    <View style={styles.wrapper}>
-      {/* Card 1: Header */}
-      <View style={styles.tenantHeader}>
-        <View style={styles.tenantHeaderLeft}>
-          <Ionicons name="people-outline" size={16} color={IconChipColor} />
-          <Text style={styles.tenantHeaderLabel}>TENANT DETAILS</Text>
+    <View className="mb-3 overflow-hidden rounded-2xl border border-red-200">
+      {/* Header */}
+      <View className="flex-row items-center justify-between border-b border-red-200 bg-brand-red-bg p-3.5">
+        <View className="flex-row items-center gap-1.5">
+          <Ionicons name="people-outline" size={16} color="#EF4444" />
+          <Text className="text-[11px] font-bold tracking-wide text-brand-red">
+            TENANT DETAILS
+          </Text>
         </View>
-        <View style={styles.tenantCountBadge}>
-          <Text style={styles.tenantCountText}>{tenants.length} tenants</Text>
+        <View className="rounded-xl bg-brand-red px-2.5 py-0.5">
+          <Text className="text-[11px] font-bold text-white">
+            {tenants.length} tenants
+          </Text>
         </View>
       </View>
 
-      {/* Card 2: Tenants grid */}
-      <View style={styles.tenantGridWrap}>
-        <View style={styles.tenantGrid}>
+      {/* Tenant grid */}
+      <View className="bg-card-bg p-3.5">
+        <View className="flex-row flex-wrap gap-2.5">
           {tenants.map((t, i) => (
             <TenantCard key={t.customer_id} tenant={t} index={i} />
           ))}
@@ -37,36 +41,3 @@ export function TenantDetailsCard({ tenants }: TenantDetailsCardProps) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrapper: {
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#FECACA',
-    marginBottom: 12,
-    overflow: 'hidden',
-  },
-  tenantHeader: {
-    backgroundColor: '#fef2f3',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: '#FECACA',
-  },
-  tenantHeaderLeft: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  tenantHeaderLabel: { fontSize: 11, fontWeight: '700', color: '#e8203f', letterSpacing: 0.3 },
-  tenantCountBadge: {
-    backgroundColor: '#C41E3A',
-    borderRadius: 12,
-    paddingVertical: 3,
-    paddingHorizontal: 10,
-  },
-  tenantCountText: { color: '#FFFFFF', fontSize: 11, fontWeight: '700' },
-  tenantGridWrap: {
-    backgroundColor: '#f9f9f9',
-    padding: 14,
-  },
-  tenantGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, backgroundColor: 'transparent' },
-});

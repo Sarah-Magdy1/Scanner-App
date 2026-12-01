@@ -4,10 +4,26 @@ import { createJSONStorage, persist, type StateStorage } from 'zustand/middlewar
 
 import type { SignInPayload } from '@/schema/auth.schema';
 import { signIn as signInRequest, type AuthSession } from '@/service/auth.service';
+// SecureStore can throw (Keystore invalidated, corrupted value, unsupported platform).
+// Never let that block the app: treat any failure as "no saved session".
 const secureStorage: StateStorage = {
-  getItem: (name) => SecureStore.getItemAsync(name),
-  setItem: (name, value) => SecureStore.setItemAsync(name, value),
-  removeItem: (name) => SecureStore.deleteItemAsync(name),
+  getItem: async (name) => {
+    try {
+      return await SecureStore.getItemAsync(name);
+    } catch {
+      return null;
+    }
+  },
+  setItem: async (name, value) => {
+    try {
+      await SecureStore.setItemAsync(name, value);
+    } catch {}
+  },
+  removeItem: async (name) => {
+    try {
+      await SecureStore.deleteItemAsync(name);
+    } catch {}
+  },
 };
 
 type AuthStore = {

@@ -48,3 +48,41 @@ export const scanResultSchema = z.object({
 });
 
 export type ScanResultData = z.infer<typeof scanResultSchema>;
+
+// ── Scan Logs ──
+
+export const scanLogSchema = z.object({
+  id: z.number(),
+  scannerUserId: z.number(),
+  scannerName: z.string().nullable(),
+  scannerEmail: z.string().nullable(),
+  gateId: z.number().nullable(),
+  gateName: z.string().nullable(),
+  locationId: z.number().nullable(),
+  locationName: z.string().nullable(),
+  externalStatus: z.number().nullable(),
+  requestSucceeded: z.boolean(),
+  qrValid: z.boolean(),
+  found: z.boolean(),
+  valid: z.boolean(),
+  replayed: z.boolean().nullable(),
+  type: z.string().nullable(),
+  personCode: z.string().nullable(),
+  personName: z.string().nullable(),
+  photo: z.string().nullable(),
+  errorMessage: z.string().nullable(),
+  createdAt: z.string(),
+});
+
+export type ScanLog = z.infer<typeof scanLogSchema>;
+
+export const scanLogMetaSchema = z.object({
+  total: z.number(),
+  page: z.number(),
+  limit: z.number(),
+  totalPages: z.number(),
+  hasNextPage: z.boolean(),
+  hasPrevPage: z.boolean(),
+});
+
+export type ScanLogMeta = z.infer<typeof scanLogMetaSchema>;

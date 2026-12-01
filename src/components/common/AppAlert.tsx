@@ -1,5 +1,6 @@
+/** @jsxImportSource nativewind */
 import { Ionicons } from '@expo/vector-icons';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, Text, TouchableOpacity, View } from 'react-native';
 
 type AppAlertButton = {
   text: string;
@@ -31,38 +32,35 @@ export function AppAlert({
       animationType="fade"
       onRequestClose={onRequestClose}
     >
-      <View style={styles.backdrop}>
-        <View style={styles.card}>
-          <View style={styles.iconChip}>
+      <View className="flex-1 items-center justify-center bg-black/50 px-7">
+        <View className="w-full max-w-[340px] items-center rounded-2xl bg-white p-5">
+          <View className="mb-3.5 h-[52px] w-[52px] items-center justify-center rounded-full bg-chip-bg">
             <Ionicons name={icon} size={26} color="#C41E3A" />
           </View>
 
-          <Text style={styles.title}>{title}</Text>
-          <Text style={styles.message}>{message}</Text>
+          <Text className="mb-1.5 text-center text-base font-bold text-gray-900">
+            {title}
+          </Text>
+          <Text className="mb-5 text-center text-[13px] leading-[19px] text-gray-500">
+            {message}
+          </Text>
 
-          <View style={styles.buttonsRow}>
+          <View className="w-full flex-row gap-2.5">
             {buttons.map((btn, i) => {
               const isCancel = btn.style === 'cancel';
-              const isDestructive = btn.style === 'destructive';
               return (
                 <TouchableOpacity
                   key={i}
-                  style={[
-                    styles.button,
-                    isCancel && styles.buttonCancel,
-                    !isCancel && !isDestructive && styles.buttonPrimary,
-                    isDestructive && styles.buttonDestructive,
-                    buttons.length > 1 && { flex: 1 },
-                  ]}
+                  className={`items-center justify-center rounded-[14px] py-3 ${
+                    buttons.length > 1 ? 'flex-1' : ''
+                  } ${isCancel ? 'bg-gray-100' : 'bg-brand-red'}`}
                   onPress={btn.onPress}
                   activeOpacity={0.85}
                 >
                   <Text
-                    style={[
-                      styles.buttonText,
-                      isCancel && styles.buttonTextCancel,
-                      (!isCancel) && styles.buttonTextPrimary,
-                    ]}
+                    className={`text-sm font-bold ${
+                      isCancel ? 'text-gray-700' : 'text-white'
+                    }`}
                   >
                     {btn.text}
                   </Text>
@@ -75,74 +73,3 @@ export function AppAlert({
     </Modal>
   );
 }
-
-const styles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 28,
-  },
-  card: {
-    width: '100%',
-    maxWidth: 340,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 22,
-    alignItems: 'center',
-  },
-  iconChip: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: '#FEF2F2',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 14,
-  },
-  title: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#111827',
-    marginBottom: 6,
-    textAlign: 'center',
-  },
-  message: {
-    fontSize: 13,
-    color: '#6B7280',
-    textAlign: 'center',
-    lineHeight: 19,
-    marginBottom: 20,
-  },
-  buttonsRow: {
-    flexDirection: 'row',
-    gap: 10,
-    width: '100%',
-  },
-  button: {
-    paddingVertical: 13,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  buttonPrimary: {
-    backgroundColor: '#C41E3A',
-  },
-  buttonDestructive: {
-    backgroundColor: '#C41E3A',
-  },
-  buttonCancel: {
-    backgroundColor: '#F3F4F6',
-  },
-  buttonText: {
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  buttonTextPrimary: {
-    color: '#FFFFFF',
-  },
-  buttonTextCancel: {
-    color: '#374151',
-  },
-});

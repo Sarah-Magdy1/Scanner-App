@@ -1,55 +1,51 @@
+/** @jsxImportSource nativewind */
+import '../src/global.css';
+
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Toast } from '@/components/common/Toast';
 import { useAuthStore } from '@/store/auth.store';
 
-SplashScreen.preventAutoHideAsync();
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
-  const [hasHydrated, setHasHydrated] = useState(
-    useAuthStore.persist.hasHydrated(),
-  );
-  const session = useAuthStore((state) => state.session);
+  const session = useAuthStore((s) => s.session);
+  const [ready, setReady] = useState(useAuthStore.persist.hasHydrated());
 
   useEffect(() => {
-    const unsub = useAuthStore.persist.onFinishHydration(() =>
-      setHasHydrated(true),
-    );
-    if (useAuthStore.persist.hasHydrated()) {
-      setHasHydrated(true);
+    const unsub = useAuthStore.persist.onFinishHydration(() => setReady(true));
+    const hydrated = useAuthStore.persist.hasHydrated();
+    if (hydrated) {
+      const id = requestAnimationFrame(() => setReady(true));
+      return () => { unsub(); cancelAnimationFrame(id); };
     }
-    return unsub;
+    const fallback = setTimeout(() => setReady(true), 3000);
+    return () => {
+      unsub();
+      clearTimeout(fallback);
+    };
   }, []);
 
   useEffect(() => {
-    if (hasHydrated) {
-      SplashScreen.hideAsync();
-    }
-  }, [hasHydrated]);
+    if (ready) SplashScreen.hideAsync().catch(() => {});
+  }, [ready]);
 
-  if (!hasHydrated) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" />
-      </View>
-    );
-  }
+  if (!ready) return null;
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={!!session}>
-        <Stack.Screen name="(scan)" />
-      </Stack.Protected>
-
-      <Stack.Protected guard={!session}>
-        <Stack.Screen name="(auth)" />
-      </Stack.Protected>
-    </Stack>
+    <View style={{ flex: 1 }}>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Protected guard={!session}>
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+        <Stack.Protected guard={!!session}>
+          <Stack.Screen name="(scan)" />
+        </Stack.Protected>
+      </Stack>
+      <Toast />
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-});

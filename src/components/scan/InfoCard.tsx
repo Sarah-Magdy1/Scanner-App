@@ -1,7 +1,9 @@
+/** @jsxImportSource nativewind */
+import { Text, View } from 'react-native';
+
 import { QRTypeColors, StatusColors } from '@/constants/theme';
 import type { QRType, UnitStatus } from '@/schema/scan.schema';
 
-import { StyleSheet, Text, View } from 'react-native';
 import { InfoRow } from './InfoRow';
 import { Pill } from './Pill';
 
@@ -16,19 +18,19 @@ export function InfoCard({ qrType, unitNumber, unitStatus }: InfoCardProps) {
 
   return (
     <>
-      <View style={styles.card}>
+      <View className="mb-3 rounded-2xl border border-card-border p-3.5 py-4">
         <InfoRow icon="layers-outline" label="QR TYPE">
           <Pill label={qrType} color={typeColors.text} bg={typeColors.bg} />
         </InfoRow>
       </View>
 
-      <View style={styles.card}>
+      <View className="mb-3 rounded-2xl border border-card-border p-3.5 py-4">
         <InfoRow icon="pricetag-outline" label="UNIT NUMBER">
-          <Text style={styles.valueBold}>{unitNumber}</Text>
+          <Text className="text-base font-bold text-gray-900">{unitNumber}</Text>
         </InfoRow>
       </View>
 
-      <View style={styles.card}>
+      <View className="mb-3 rounded-2xl border border-card-border p-3.5 py-4">
         <InfoRow icon="shield-checkmark-outline" label="UNIT STATUS">
           <Pill
             label={unitStatus === 'active' ? 'Active' : 'Blocked'}
@@ -40,16 +42,3 @@ export function InfoCard({ qrType, unitNumber, unitStatus }: InfoCardProps) {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    padding: 14,
-    marginBottom: 12,
-    paddingVertical: 16,
-  },
-  valueBold: { fontSize: 16, fontWeight: '700', color: '#111827' },
-});

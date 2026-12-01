@@ -25,18 +25,12 @@ export function useScanner() {
 
   const handleBarcodeScanned = useCallback(
     async (result: BarcodeScanningResult) => {
-      console.log('[scan] barcode detected:', result.data);
-
-      if (isLockedRef.current) {
-        console.log('[scan] locked, ignoring');
-        return;
-      }
+      if (isLockedRef.current) return;
       isLockedRef.current = true;
 
       const parsed = scanQRSchema.safeParse({ qr: result.data });
 
       if (!parsed.success) {
-        console.log('[scan] invalid QR, schema error:', parsed.error);
         showToast('Invalid QR code', 'error');
         safeHaptic(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error));
         setTimeout(unlock, 1500);
@@ -44,14 +38,10 @@ export function useScanner() {
       }
 
       try {
-        console.log('[scan] calling verifyQR with:', parsed.data.qr);
         await verifyQR(parsed.data.qr);
-        console.log('[scan] verifyQR succeeded, navigating to /scan-result');
         safeHaptic(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
         router.push('/scan-result');
-        console.log('[scan] router.push called');
       } catch (err) {
-        console.log('[scan] verifyQR threw:', err);
         const message = err instanceof Error ? err.message : 'Verification failed';
         showToast(message, 'error');
         safeHaptic(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error));

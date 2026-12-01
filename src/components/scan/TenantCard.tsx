@@ -1,8 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+/** @jsxImportSource nativewind */
+import { Text, View } from 'react-native';
 
-import { CardBorder } from '@/constants/theme';
+import { AVATAR_COLORS } from '@/constants/theme';
 import type { TenantDetail } from '@/schema/scan.schema';
-import { AVATAR_COLORS, getInitial } from '@/utils/scan.utils';
+import { getInitial } from '@/utils/scan.utils';
 
 type TenantCardProps = {
   tenant: TenantDetail;
@@ -11,37 +12,23 @@ type TenantCardProps = {
 
 export function TenantCard({ tenant, index }: TenantCardProps) {
   const color = AVATAR_COLORS[index % AVATAR_COLORS.length];
+
   return (
-    <View style={styles.tenantCard}>
-      <View style={[styles.tenantAvatar, { backgroundColor: color }]}>
-        <Text style={styles.tenantAvatarText}>{getInitial(tenant.customer_name)}</Text>
+    <View className="w-[47%] rounded-xl border border-card-border bg-white p-3">
+      <View
+        className="mb-2 h-8 w-8 items-center justify-center rounded-full"
+        style={{ backgroundColor: color }}
+      >
+        <Text className="text-sm font-bold text-white">
+          {getInitial(tenant.customer_name)}
+        </Text>
       </View>
-      <Text style={styles.tenantName} numberOfLines={1}>
+      <Text className="text-[13px] font-bold text-gray-900" numberOfLines={1}>
         {tenant.customer_name}
       </Text>
-      <Text style={styles.tenantId}>TNT-{tenant.customer_id}</Text>
+      <Text className="mt-0.5 text-[11px] text-gray-400">
+        TNT-{tenant.customer_id}
+      </Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  tenantCard: {
-    width: '47%',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: CardBorder,
-  },
-  tenantAvatar: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  tenantAvatarText: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
-  tenantName: { fontSize: 13, fontWeight: '700', color: '#111827' },
-  tenantId: { fontSize: 11, color: '#9CA3AF', marginTop: 2 },
-});

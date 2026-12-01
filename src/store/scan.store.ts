@@ -32,7 +32,7 @@ export const useScanStore = create<ScanStore>()(
           set({
             result,
             isVerifying: false,
-            scanCount: counts[result.personCode],
+            scanCount: get().scanCount + 1,
             scanCountByPerson: counts,
           });
         } catch (err) {
@@ -48,7 +48,10 @@ export const useScanStore = create<ScanStore>()(
       name: 'scan-storage',
       storage: createJSONStorage(() => AsyncStorage),
       // نخزن عداد السكانات بس، مش الـ result أو isVerifying
-      partialize: (state) => ({ scanCountByPerson: state.scanCountByPerson }),
+      partialize: (state) => ({
+        scanCount: state.scanCount,
+        scanCountByPerson: state.scanCountByPerson,
+      }),
     },
   ),
 );

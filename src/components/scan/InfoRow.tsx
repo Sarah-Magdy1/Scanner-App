@@ -1,8 +1,7 @@
+/** @jsxImportSource nativewind */
 import { Ionicons } from '@expo/vector-icons';
 import { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-
-import { IconChipBg, IconChipColor } from '@/constants/theme';
+import { Text, View } from 'react-native';
 
 type InfoRowProps = {
   icon: keyof typeof Ionicons.glyphMap;
@@ -12,33 +11,16 @@ type InfoRowProps = {
 
 export function InfoRow({ icon, label, children }: InfoRowProps) {
   return (
-    <View style={styles.infoRow}>
-      <View style={styles.infoRowLeft}>
-        <View style={styles.iconChip}>
-          <Ionicons name={icon} size={16} color={IconChipColor} />
+    <View className="flex-row items-center justify-between py-1.5">
+      <View className="flex-row items-center gap-2.5">
+        <View className="h-[30px] w-[30px] items-center justify-center rounded-lg bg-chip-bg">
+          <Ionicons name={icon} size={16} color="#EF4444" />
         </View>
-        <Text style={styles.infoLabel}>{label}</Text>
+        <Text className="text-[11px] font-semibold tracking-wide text-gray-400">
+          {label}
+        </Text>
       </View>
       {children}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  infoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 6,
-  },
-  infoRowLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  iconChip: {
-    width: 30,
-    height: 30,
-    borderRadius: 8,
-    backgroundColor: IconChipBg,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  infoLabel: { fontSize: 11, color: '#9CA3AF', fontWeight: '600', letterSpacing: 0.3 },
-});

@@ -1,3 +1,4 @@
+/** @jsxImportSource nativewind */
 import { SignInScreen } from '@/screens/auth/SignInScreen';
 
 export default function SignIn() {

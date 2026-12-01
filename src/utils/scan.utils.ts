@@ -10,5 +10,3 @@ export function formatDate(iso: string | null): string {
 export function getInitial(name: string): string {
   return name.trim().charAt(0).toUpperCase() || '?';
 }
-
-export const AVATAR_COLORS = ['#DC2626', '#1E3A5F'];

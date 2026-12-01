@@ -1,7 +1,7 @@
+/** @jsxImportSource nativewind */
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { CardBg, IconChipBg, IconChipColor } from '@/constants/theme';
 import { formatDate } from '@/utils/scan.utils';
 
 type ValidityCardProps = {
@@ -11,56 +11,30 @@ type ValidityCardProps = {
 
 export function ValidityCard({ createdAt, expiresAt }: ValidityCardProps) {
   return (
-    <View style={styles.card}>
-      <View style={styles.validityHeader}>
-        <View style={styles.iconChip}>
-          <Ionicons name="calendar-outline" size={16} color={IconChipColor} />
+    <View className="mb-3 rounded-2xl border border-card-border p-3.5">
+      <View className="mb-2.5 flex-row items-center gap-2.5">
+        <View className="h-[30px] w-[30px] items-center justify-center rounded-lg bg-chip-bg">
+          <Ionicons name="calendar-outline" size={16} color="#EF4444" />
         </View>
-        <Text style={styles.infoLabel}>VALIDITY PERIOD</Text>
+        <Text className="text-[11px] font-semibold tracking-wide text-gray-400">
+          VALIDITY PERIOD
+        </Text>
       </View>
-      <View style={styles.validityRow}>
-        <View style={styles.validityBox}>
-          <Text style={styles.validityBoxLabel}>Valid From</Text>
-          <Text style={styles.validityBoxValue}>{formatDate(createdAt)}</Text>
+
+      <View className="flex-row gap-2.5">
+        <View className="flex-1 rounded-xl border border-card-border bg-card-bg p-2.5 py-3">
+          <Text className="mb-1 text-[10px] text-gray-400">Valid From</Text>
+          <Text className="text-[13px] font-bold text-gray-900">
+            {formatDate(createdAt)}
+          </Text>
         </View>
-        <View style={styles.validityBox}>
-          <Text style={styles.validityBoxLabel}>Valid To</Text>
-          <Text style={styles.validityBoxValue}>{formatDate(expiresAt)}</Text>
+        <View className="flex-1 rounded-xl border border-card-border bg-card-bg p-2.5 py-3">
+          <Text className="mb-1 text-[10px] text-gray-400">Valid To</Text>
+          <Text className="text-[13px] font-bold text-gray-900">
+            {formatDate(expiresAt)}
+          </Text>
         </View>
       </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    padding: 14,
-    marginBottom: 12,
-  },
-  iconChip: {
-    width: 30,
-    height: 30,
-    borderRadius: 8,
-    backgroundColor: IconChipBg,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  infoLabel: { fontSize: 11, color: '#9CA3AF', fontWeight: '600', letterSpacing: 0.3 },
-  validityHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
-  validityRow: { flexDirection: 'row', gap: 10 },
-  validityBox: {
-    flex: 1,
-    backgroundColor: CardBg,
-    borderRadius: 12,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    paddingVertical: 12,
-  },
-  validityBoxLabel: { fontSize: 10, color: '#9CA3AF', marginBottom: 4 },
-  validityBoxValue: { fontSize: 13, fontWeight: '700', color: '#111827' },
-});

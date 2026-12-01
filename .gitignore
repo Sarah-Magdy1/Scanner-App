@@ -44,3 +44,6 @@ example
 
 # Local build artifacts
 /builds/
+.env
+.env.local
+repomix-output.xml

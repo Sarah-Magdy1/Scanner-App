@@ -1,3 +1,4 @@
+/** @jsxImportSource nativewind */
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -6,7 +7,6 @@ import {
   Keyboard,
   KeyboardAvoidingView,
   Platform,
-  StyleSheet,
   Text,
   TouchableWithoutFeedback,
   View,
@@ -24,11 +24,11 @@ export function SignInScreen() {
   useEffect(() => {
     const showSubscription = Keyboard.addListener(
       Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow',
-      () => setKeyboardVisible(true)
+      () => setKeyboardVisible(true),
     );
     const hideSubscription = Keyboard.addListener(
       Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide',
-      () => setKeyboardVisible(false)
+      () => setKeyboardVisible(false),
     );
 
     return () => {
@@ -53,34 +53,30 @@ export function SignInScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.flex}
+      className="flex-1 bg-white"
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={styles.container}>
-          
+        <View className="mt-[60px] flex-1 bg-white px-6 pb-8 pt-20">
           {/* Header */}
           {!isKeyboardVisible && (
             <>
-              <View style={styles.header}>
+              <View className="mb-10 items-center">
                 <Image
-                  source={require('@/assets/images/logo.jpeg')}
-                  style={styles.logo}
+                  source={require('../../../assets/images/logo.jpeg')}
+                  className="mb-2 h-[90px] w-[140px]"
                   resizeMode="contain"
                 />
-                <Text style={styles.subtitle}>ACCESS CONTROL SYSTEM</Text>
+                <Text className="mt-4 text-xs tracking-[2px] text-gray-400">
+                  ACCESS CONTROL SYSTEM
+                </Text>
               </View>
-              <View style={styles.divider} />
+              <View className="mb-8 h-px bg-gray-200" />
             </>
           )}
 
-          {/* Form - ينزل لتحت شوية وقت الكيبورد */}
-          <View
-            style={[
-              styles.formContainer,
-              isKeyboardVisible && styles.formContainerKeyboardActive,
-            ]}
-          >
+          {/* Form */}
+          <View className={isKeyboardVisible ? 'mt-10 w-full' : 'w-full'}>
             <Controller
               control={control}
               name="email"
@@ -112,7 +108,11 @@ export function SignInScreen() {
               )}
             />
 
-            {error && <Text style={styles.formError}>{error}</Text>}
+            {error && (
+              <Text className="mb-4 text-center text-[13px] text-brand-red">
+                {error}
+              </Text>
+            )}
 
             <AuthButton
               title="Sign In"
@@ -122,53 +122,12 @@ export function SignInScreen() {
           </View>
 
           {!isKeyboardVisible && (
-            <Text style={styles.footer}>v2.4.1 · Porto Real Estate</Text>
+            <Text className="mt-auto text-center text-[11px] text-gray-300">
+              v2.4.1 · Porto Real Estate
+            </Text>
           )}
         </View>
       </TouchableWithoutFeedback>
     </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  flex: { flex: 1, backgroundColor: '#FFFFFF' },
-  container: {
-    flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: 80,
-    paddingBottom: 32,
-    backgroundColor: '#FFFFFF',
-    marginTop: 60,
-  },
-  header: { alignItems: 'center', marginBottom: 40 },
-  logo: { width: 140, height: 90, marginBottom: 8 },
-  subtitle: {
-    fontSize: 12,
-    letterSpacing: 2,
-    color: '#9CA3AF',
-    marginTop: 16,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: '#E5E7EB',
-    marginBottom: 32,
-  },
-  formContainer: {
-    width: '100%',
-  },
-  formContainerKeyboardActive: {
-    marginTop: 40, 
-  },
-  formError: {
-    color: '#C41E3A',
-    fontSize: 13,
-    marginBottom: 16,
-    textAlign: 'center',
-  },
-  footer: {
-    marginTop: 'auto',
-    textAlign: 'center',
-    fontSize: 11,
-    color: '#D1D5DB',
-  },
-});

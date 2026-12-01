@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+/** @jsxImportSource nativewind */
+import { Text, View } from 'react-native';
 
 type PillProps = {
   label: string;
@@ -8,13 +9,10 @@ type PillProps = {
 
 export function Pill({ label, color, bg }: PillProps) {
   return (
-    <View style={[styles.pill, { backgroundColor: bg }]}>
-      <Text style={[styles.pillText, { color }]}>{label}</Text>
+    <View className="rounded-full px-2.5 py-1" style={{ backgroundColor: bg }}>
+      <Text className="text-xs font-bold" style={{ color }}>
+        {label}
+      </Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  pill: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: 20 },
-  pillText: { fontSize: 12, fontWeight: '700' },
-});

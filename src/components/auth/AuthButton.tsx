@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
+/** @jsxImportSource nativewind */
+import { ActivityIndicator, Pressable, Text } from 'react-native';
 
 type AuthButtonProps = {
   title: string;
@@ -17,40 +18,17 @@ export function AuthButton({
 
   return (
     <Pressable
-      style={({ pressed }) => [
-        styles.button,
-        pressed && styles.pressed,
-        isDisabled && styles.disabled,
-      ]}
+      className={`mt-7 items-center justify-center rounded-[14px] bg-brand-red py-4 shadow-md shadow-brand-red/30 ${
+        isDisabled ? 'opacity-60' : 'active:opacity-90'
+      }`}
       onPress={onPress}
       disabled={isDisabled}
     >
       {isLoading ? (
         <ActivityIndicator color="#FFFFFF" />
       ) : (
-        <Text style={styles.text}>{title}</Text>
+        <Text className="text-base font-bold text-white">{title}</Text>
       )}
     </Pressable>
   );
 }
-
-const RED = '#C41E3A';
-
-const styles = StyleSheet.create({
-  button: {
-    backgroundColor: RED,
-    borderRadius: 14,
-    paddingVertical: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 28,
-    shadowColor: RED,
-    shadowOpacity: 0.3,
-    shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  pressed: { opacity: 0.9 },
-  disabled: { opacity: 0.6 },
-  text: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
-});

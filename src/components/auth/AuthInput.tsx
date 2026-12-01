@@ -1,8 +1,8 @@
+/** @jsxImportSource nativewind */
 import { Eye, EyeOff } from 'lucide-react-native';
 import { useState } from 'react';
 import {
   Pressable,
-  StyleSheet,
   Text,
   TextInput,
   View,
@@ -13,25 +13,29 @@ type AuthInputProps = Omit<TextInputProps, 'style'> & {
   label: string;
   error?: string;
   isPassword?: boolean;
-  containerStyle?: object;
 };
 
 export function AuthInput({
   label,
   error,
   isPassword = false,
-  containerStyle,
   ...inputProps
 }: AuthInputProps) {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <View style={[styles.wrapper, containerStyle]}>
-      <Text style={styles.label}>{label}</Text>
+    <View className="mb-5">
+      <Text className="mb-2 text-xs font-semibold tracking-wide text-gray-700">
+        {label}
+      </Text>
 
-      <View style={[styles.inputBox, error && styles.inputBoxError]}>
+      <View
+        className={`flex-row items-center justify-between rounded-xl border bg-card-bg px-4 py-1 ${
+          error ? 'border-brand-red' : 'border-card-border'
+        }`}
+      >
         <TextInput
-          style={styles.input}
+          className="flex-1 text-[15px] text-gray-900"
           placeholderTextColor="#9CA3AF"
           secureTextEntry={isPassword && !showPassword}
           autoCapitalize="none"
@@ -40,7 +44,10 @@ export function AuthInput({
         />
 
         {isPassword && (
-          <Pressable onPress={() => setShowPassword((prev) => !prev)} hitSlop={10}>
+          <Pressable
+            onPress={() => setShowPassword((prev) => !prev)}
+            hitSlop={10}
+          >
             {showPassword ? (
               <EyeOff size={20} color="#6B7280" />
             ) : (
@@ -50,32 +57,9 @@ export function AuthInput({
         )}
       </View>
 
-      {error && <Text style={styles.error}>{error}</Text>}
+      {error && (
+        <Text className="mt-1.5 text-xs text-brand-red">{error}</Text>
+      )}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrapper: { marginBottom: 20 },
-  label: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#374151',
-    marginBottom: 8,
-    letterSpacing: 0.5,
-  },
-  inputBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: '#f9f9f9',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 4,
-  },
-  inputBoxError: { borderColor: '#C41E3A' },
-  input: { flex: 1, fontSize: 15, color: '#111827' },
-  error: { color: '#C41E3A', fontSize: 12, marginTop: 6 },
-});
